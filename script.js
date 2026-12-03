@@ -12,6 +12,10 @@
                 ("4 / 5" = vertical, "4 / 3" ou "16 / 9" = paysage).
                 Réserve la bonne place avant que l'image charge.
    - "description" : texte sous le titre (peut rester vide "")
+   - "univers" : (projets seulement) le domaine de création, qui sert aux filtres
+                 de l'onglet Design : "MUSIC", "SPORT", "ADVERTISING",
+                 "ENTERTAINMENT" ou "EXPERIMENTAL". On classe selon l'univers,
+                 jamais selon le format (une affiche de foot va dans SPORT).
    - Si "image" est vide, un rectangle de couleur s'affiche
      à la place (pratique tant que tu n'as pas tes images).
 
@@ -19,10 +23,23 @@
    et la même fenêtre vitrée.
    ===================================================== */
 
+/* =====================================================
+   UNIVERS (filtres de l'onglet Design)
+   Pour renommer un univers ou changer son texte, modifie-le ici.
+   ===================================================== */
+const UNIVERS = [
+  { id: "MUSIC",         num: "01", titre: "MUSIC",         texte: "Pochettes, visuels d’artistes et promotions de sorties musicales." },
+  { id: "SPORT",         num: "02", titre: "SPORT",         texte: "Visuels de matchs, de clubs et de sportifs." },
+  { id: "ADVERTISING",   num: "03", titre: "ADVERTISING",   texte: "Campagnes, affiches promotionnelles et visuels de marques." },
+  { id: "ENTERTAINMENT", num: "04", titre: "ENTERTAINMENT", texte: "Cinéma, culture, événements et personnalités." },
+  { id: "EXPERIMENTAL",  num: "05", titre: "EXPERIMENTAL",  texte: "Expérimentations, compositions typographiques et créations personnelles." }
+];
+
 const PROJETS = [
   {
     titre: "Cover fictive de l’album IN INFINITUM de SDM",
     categorie: "Pochette d’album",
+    univers: "MUSIC",
     ratio: "4 / 3",
     image: "images/in-infinitum-1-digipack.jpg",
     couleur: "#2e0a1b",
@@ -35,6 +52,7 @@ const PROJETS = [
   {
     titre: "Cover d’album pour Jolagreen #1",
     categorie: "Pochette d’album",
+    univers: "MUSIC",
     ratio: "4 / 3",
     image: "images/jolagreen-1-digipack.jpg",
     couleur: "#8a8a8a",
@@ -47,6 +65,7 @@ const PROJETS = [
   {
     titre: "Cover d’album pour Jolagreen #2",
     categorie: "Pochette d’album",
+    univers: "MUSIC",
     ratio: "4 / 3",
     image: "images/jolagreen-2-digipack.jpg",
     couleur: "#2a2a2a",
@@ -59,6 +78,7 @@ const PROJETS = [
   {
     titre: "Cover d’album pour Jolagreen #3",
     categorie: "Pochette d’album",
+    univers: "MUSIC",
     ratio: "4 / 3",
     image: "images/jolagreen-3-digipack.jpg",
     couleur: "#1b1c33",
@@ -71,6 +91,7 @@ const PROJETS = [
   {
     titre: "Cover d’album pour Jolagreen #4",
     categorie: "Pochette d’album",
+    univers: "MUSIC",
     ratio: "4 / 3",
     image: "images/jolagreen-4-digipack.jpg",
     couleur: "#1f8a8a",
@@ -83,6 +104,7 @@ const PROJETS = [
   {
     titre: "Cover d’album pour Jolagreen #5",
     categorie: "Pochette d’album",
+    univers: "MUSIC",
     ratio: "4 / 3",
     image: "images/jolagreen-5-digipack.jpg",
     couleur: "#b0193a",
@@ -95,6 +117,7 @@ const PROJETS = [
   {
     titre: "Poster décoratif sur Lewis Hamilton",
     categorie: "Poster",
+    univers: "SPORT",
     ratio: "1080 / 1350",
     image: "images/hamilton-poster.jpg",
     couleur: "#8a1c5a",
@@ -104,6 +127,7 @@ const PROJETS = [
   {
     titre: "Affiche pour annoncer le Stade de France de SDM",
     categorie: "Affiche",
+    univers: "MUSIC",
     ratio: "1080 / 1350",
     image: "images/sdm-stade-de-france.jpg",
     couleur: "#5b6b8c",
@@ -113,6 +137,7 @@ const PROJETS = [
   {
     titre: "Visuel pour annoncer un jour de match (handball)",
     categorie: "Visuel sport",
+    univers: "SPORT",
     ratio: "1080 / 1350",
     image: "images/handball-match-day.jpg",
     couleur: "#16264f",
@@ -122,6 +147,7 @@ const PROJETS = [
   {
     titre: "Visuel pour annoncer le nombre de streams sur l’album « 23 Jours Plus Tard » de Jolagreen",
     categorie: "Visuel réseaux",
+    univers: "MUSIC",
     ratio: "1080 / 1350",
     image: "images/jolagreen-streams-23-jours-plus-tard.jpg",
     couleur: "#2f5d3a",
@@ -131,6 +157,7 @@ const PROJETS = [
   {
     titre: "Visuels de fin de match pour annoncer les scores (handball)",
     categorie: "Visuel sport",
+    univers: "SPORT",
     ratio: "1080 / 1350",
     image: "images/handball-score-final.jpg",
     couleur: "#27356b",
@@ -140,6 +167,7 @@ const PROJETS = [
   {
     titre: "Visuel pour l’annonce de la tracklist de l’album « Grand Garçon » de PLK",
     categorie: "Visuel réseaux",
+    univers: "MUSIC",
     ratio: "1080 / 1350",
     image: "images/plk-tracklist-grand-garcon.jpg",
     couleur: "#6b1a1a",
@@ -149,6 +177,7 @@ const PROJETS = [
   {
     titre: "Visuel pour l’annonce de l’album « Grand Garçon » de PLK",
     categorie: "Visuel réseaux",
+    univers: "MUSIC",
     ratio: "1080 / 1350",
     image: "images/plk-annonce-grand-garcon.jpg",
     couleur: "#b0193a",
@@ -158,6 +187,7 @@ const PROJETS = [
   {
     titre: "Fond d’écran pour ordinateur",
     categorie: "Fond d’écran",
+    univers: "EXPERIMENTAL",
     ratio: "3024 / 1964",
     image: "images/fond-ecran-ordinateur.jpg",
     couleur: "#a3203f",
@@ -167,6 +197,7 @@ const PROJETS = [
   {
     titre: "Visuel pour annoncer le nombre de streams sur l’album « Enna Boost » de PLK",
     categorie: "Visuel réseaux",
+    univers: "MUSIC",
     ratio: "1080 / 1350",
     image: "images/plk-streams-enna-boost.jpg",
     couleur: "#3a3a3a",
@@ -176,6 +207,7 @@ const PROJETS = [
   {
     titre: "Visuel décoratif de l’équipe de France de handball",
     categorie: "Visuel sport",
+    univers: "SPORT",
     ratio: "1800 / 2100",
     image: "images/projet-16-equipe-france-handball.jpg",
     couleur: "#2a3a8a",
@@ -185,6 +217,7 @@ const PROJETS = [
   {
     titre: "Affiche d’un festival de musique fictif « Contre Courant » (devoir d’école)",
     categorie: "Affiche",
+    univers: "MUSIC",
     ratio: "3508 / 4961",
     image: "images/projet-17-contre-courant.jpg",
     couleur: "#8a1a1e",
@@ -194,6 +227,7 @@ const PROJETS = [
   {
     titre: "Carte de visite / carton de visite",
     categorie: "Carte de visite",
+    univers: "ENTERTAINMENT",
     ratio: "644 / 645",
     image: "images/projet-18-carte-visite-nouvelles-expressions.jpg",
     couleur: "#b8648f",
@@ -332,6 +366,7 @@ function construireCarrousel(liste, conteneur, categorieParDefaut) {
     const fiche = { categorie: categorieParDefaut, images: [], description: "", ...p };
     const carte = document.createElement("button");
     carte.className = "projet";
+    if (fiche.univers) carte.dataset.univers = fiche.univers;   // sert aux filtres
     const [l, h] = (fiche.ratio || "4 / 3").split("/").map(Number);
     carte.style.setProperty("--r", (l / h).toFixed(4));
     carte.innerHTML = `<div class="projet__visuel">
@@ -347,8 +382,11 @@ function construireCarrousel(liste, conteneur, categorieParDefaut) {
 }
 
 let majPrevue = false;
+// À partir de 700 px de large, les projets sont en grille : l'effet de profondeur du carrousel est inutile
+const mqGrille = window.matchMedia("(min-width: 700px)");
 function majCarrousel() {
   majPrevue = false;
+  if (mqGrille.matches) return;
   const h = window.innerHeight;
   const centre = h / 2;
   const mesures = [];
@@ -373,6 +411,77 @@ window.addEventListener("scroll", demanderMaj, { passive: true });
 
 construireCarrousel(PROJETS, document.getElementById("grille-projets"), "Design");
 construireCarrousel(PHOTOS, document.getElementById("grille-photos"), "Photo");
+
+// ----- Filtres par univers (onglet Design) -----
+// Les projets sont classés par univers (champ "univers" dans PROJETS), pas par type de support.
+(function construireFiltres() {
+  const grille = document.getElementById("grille-projets");
+  const compte = id => PROJETS.filter(p => p.univers === id).length;
+  const relancer = el => { el.classList.remove("entre"); void el.offsetWidth; el.classList.add("entre"); };   // rejoue l'animation d'entrée
+
+  const bloc = document.createElement("div");
+  bloc.className = "univers";
+  bloc.innerHTML = `
+    <nav class="filtres" aria-label="Filtrer les projets par univers"></nav>
+    <div class="univers__entete" aria-live="polite">
+      <h2 class="univers__titre"></h2>
+      <p class="univers__texte"></p>
+      <p class="univers__nb"></p>
+    </div>`;
+  grille.parentNode.insertBefore(bloc, grille);
+  const barre = bloc.querySelector(".filtres");
+  const entete = bloc.querySelector(".univers__entete");
+  const titre = bloc.querySelector(".univers__titre");
+  const texte = bloc.querySelector(".univers__texte");
+  const nombre = bloc.querySelector(".univers__nb");
+
+  // Message quand un univers n'a pas encore de projet
+  const vide = document.createElement("p");
+  vide.className = "carrousel__vide";
+  vide.hidden = true;
+  vide.textContent = "Les projets de cet univers arrivent bientôt.";
+  grille.append(vide);
+
+  const filtres = [{ id: "ALL", num: "", titre: "ALL", texte: "Tous mes projets, tous univers confondus.", nb: PROJETS.length }]
+    .concat(UNIVERS.map(u => ({ ...u, nb: compte(u.id) })));
+
+  function appliquer(id, silencieux) {
+    const f = filtres.find(x => x.id === id);
+    barre.querySelectorAll(".filtre").forEach(b => {
+      const actif = b.dataset.univers === id;
+      b.classList.toggle("is-actif", actif);
+      b.setAttribute("aria-pressed", String(actif));
+      if (actif && !silencieux) barre.scrollTo({ left: b.offsetLeft - (barre.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });   // centre le filtre choisi (mobile)
+    });
+    let k = 0;
+    grille.querySelectorAll(".projet").forEach(carte => {
+      const visible = id === "ALL" || carte.dataset.univers === id;
+      carte.hidden = !visible;
+      if (visible) { carte.style.setProperty("--k", Math.min(k++, 6)); if (!silencieux) relancer(carte); }
+    });
+    vide.hidden = k > 0;
+    titre.innerHTML = f.num ? `<span class="univers__no">${f.num} —</span> ${f.titre}` : f.titre;
+    texte.textContent = f.texte;
+    nombre.textContent = `${f.nb} projet${f.nb > 1 ? "s" : ""}`;
+    if (!silencieux) {
+      relancer(entete);
+      const haut = bloc.getBoundingClientRect().top + window.scrollY - 90;   // on remonte en haut de la liste
+      if (window.scrollY > haut) window.scrollTo({ top: haut, behavior: "smooth" });
+    }
+    majCarrousel();
+  }
+
+  filtres.forEach(f => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "filtre";
+    b.dataset.univers = f.id;
+    b.innerHTML = (f.num ? `<span class="filtre__num">${f.num}</span>` : "") + `<span class="filtre__nom">${f.titre}</span><span class="filtre__nb">${f.nb}</span>`;
+    b.addEventListener("click", () => appliquer(f.id, false));
+    barre.append(b);
+  });
+  appliquer("ALL", true);
+})();
 
 // ----- Onglets (la pilule glisse d'un onglet à l'autre) -----
 const barre = document.querySelector(".onglets");
