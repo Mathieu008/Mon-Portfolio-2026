@@ -21,6 +21,8 @@
   --vague: clamp(28px, 6vw, 72px);              /* hauteur des vagues de l'en-tête et du pied de page */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --grain-creme: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .28 0 0 0 0 .06 0 0 0 0 .16 0 0 0 .17 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");   /* grain du fond crème */
+  --onde-bas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V30C1380 52 1300 64 1210 56C1090 46 1010 14 880 20C750 26 690 60 560 62C430 64 350 30 220 28C140 27 70 40 0 56Z'/%3E%3C/svg%3E");      /* forme de la vague du bas de l'en-tête */
+  --onde-haut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 80H1440V50C1370 28 1290 16 1200 24C1080 34 1000 66 870 60C740 54 680 22 550 20C420 18 340 50 210 54C130 56 60 44 0 28Z'/%3E%3C/svg%3E");   /* forme de la vague du haut du pied de page */
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -58,14 +60,21 @@ button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparen
     radial-gradient(60% 90% at 88% 0%, rgba(150, 52, 108, .5), transparent 62%),
     radial-gradient(45% 70% at 0% 40%, rgba(20, 3, 11, .55), transparent 70%),
     linear-gradient(170deg, #55143a 0%, var(--bordeaux) 48%, var(--hero-bas) 100%);
-  padding: calc(env(safe-area-inset-top, 0px) + clamp(3rem, 9vw, 7rem)) max(var(--marge), env(safe-area-inset-right, 0px)) clamp(2.5rem, 6vw, 4.5rem) max(var(--marge), env(safe-area-inset-left, 0px));
+  padding: calc(env(safe-area-inset-top, 0px) + clamp(3rem, 9vw, 7rem)) max(var(--marge), env(safe-area-inset-right, 0px)) calc(var(--vague) + clamp(1.5rem, 4vw, 3rem)) max(var(--marge), env(safe-area-inset-left, 0px));
+}
+/* Découpe ondulée : le dégradé et le grain de l'en-tête / du pied de page continuent jusqu'au bord de la vague,
+   et c'est le fond crème de la page qui apparaît de l'autre côté (plus aucune bande lisse entre les deux). */
+.hero, .pied { -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.hero {
+  -webkit-mask-image: var(--onde-bas), linear-gradient(#000, #000);
+  mask-image: var(--onde-bas), linear-gradient(#000, #000);
+  -webkit-mask-size: 100% var(--vague), 100% calc(100% - var(--vague) + 1px);
+  mask-size: 100% var(--vague), 100% calc(100% - var(--vague) + 1px);
+  -webkit-mask-position: left bottom, left top;
+  mask-position: left bottom, left top;
 }
 .hero::before, .pied::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--grain); opacity: .25; }   /* grain */
-.vague { position: absolute; left: 0; width: 100%; height: var(--vague); display: block; pointer-events: none; }
-.vague--bas { top: calc(100% - 1px); }
-.vague--haut { bottom: calc(100% - 1px); }
-.vague--bas path { fill: var(--hero-bas); }
-.vague--haut path { fill: var(--pied-haut); }
+.vague { display: none; }   /* anciennes vagues SVG : remplacées par un découpage du fond (voir plus bas) */
 .hero__portfolio {
   font-family: var(--police-nom); font-weight: 700;
   font-size: clamp(2.2rem, 9vw, 6.5rem); line-height: 1; letter-spacing: -.045em;
@@ -88,7 +97,7 @@ button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparen
 /* ===== ONGLETS : pilule de verre avec une bille qui glisse ===== */
 .onglets {
   position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); z-index: 20;
-  display: flex; width: fit-content; margin: calc(var(--vague) + 14px) auto 0; padding: 5px;
+  display: flex; width: fit-content; margin: 18px auto 0; padding: 5px;
   border-radius: 999px;
   background: rgba(246, 239, 226, .55);
   -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8);
@@ -274,13 +283,21 @@ button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparen
 /* ===== PIED DE PAGE ===== */
 .pied {
   --pied-haut: #35091f;
-  position: relative; isolation: isolate; margin-top: var(--vague);
+  position: relative; isolation: isolate;
   display: flex; flex-wrap: wrap; gap: .75rem;
-  padding: 2.5rem max(var(--marge), env(safe-area-inset-right, 0px)) calc(3rem + env(safe-area-inset-bottom, 0px)) max(var(--marge), env(safe-area-inset-left, 0px));
+  padding: calc(var(--vague) + 1.25rem) max(var(--marge), env(safe-area-inset-right, 0px)) calc(3rem + env(safe-area-inset-bottom, 0px)) max(var(--marge), env(safe-area-inset-left, 0px));
   color: var(--creme);
   background:
     radial-gradient(55% 120% at 12% 100%, rgba(150, 52, 108, .42), transparent 65%),
     linear-gradient(180deg, var(--pied-haut) 0%, var(--bordeaux) 55%, #2a0818 100%);
+}
+.pied {
+  -webkit-mask-image: var(--onde-haut), linear-gradient(#000, #000);
+  mask-image: var(--onde-haut), linear-gradient(#000, #000);
+  -webkit-mask-size: 100% var(--vague), 100% calc(100% - var(--vague) + 1px);
+  mask-size: 100% var(--vague), 100% calc(100% - var(--vague) + 1px);
+  -webkit-mask-position: left top, left bottom;
+  mask-position: left top, left bottom;
 }
 .pied__lien {
   display: inline-flex; gap: .55rem; align-items: baseline; text-decoration: none;
@@ -312,7 +329,7 @@ button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparen
 @media (orientation: landscape) and (max-height: 520px) {   /* téléphone tenu en paysage */
   :root { --haut-carte: 78vh; --haut-image: 84vh; --haut-lightbox: 86vh; --haut-grille: 150vh; }
   @supports (height: 1svh) { :root { --haut-carte: 78svh; --haut-image: 84svh; --haut-lightbox: 86svh; --haut-grille: 150svh; } }
-  .hero { padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem); padding-bottom: 2rem; }
+  .hero { padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem); padding-bottom: calc(var(--vague) + 1rem); }
   .hero__nom { font-size: clamp(2.6rem, 11vw, 6rem); }
   .hero__portfolio { font-size: clamp(1.6rem, 6vw, 3.2rem); }
   .hero__role { margin-top: 1rem; }
